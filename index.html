@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consultoria de planejamento e organização de mudanças. Organize prazos, custos, fornecedores e cada etapa da sua mudança de cidade.">
+  <title>semuda — Sua mudança, muito mais organizada</title>
+  <style>
+    :root {
+      --ink: #20332f;
+      --muted: #66736d;
+      --paper: #f7f6f0;
+      --white: #fffefa;
+      --green: #315e50;
+      --green-dark: #23483d;
+      --sage: #dce7dc;
+      --line: #e4e5dc;
+      --sand: #e9dfce;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:25px 0; }
+    .brand { font-weight:750; letter-spacing:-.04em; font-size:1.15rem; }
+    .brand span { color:var(--green); }
+    .nav a { text-decoration:none; font-size:.9rem; color:var(--muted); }
+    .hero { padding:74px 0 92px; display:grid; grid-template-columns:1.08fr .92fr; gap:64px; align-items:center; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:750; color:var(--green); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-family:var(--serif); font-size:clamp(3rem, 6vw, 5.5rem); line-height:.99; letter-spacing:-.055em; font-weight:500; margin:18px 0 24px; max-width:700px; }
+    .lead { font-size:1.12rem; color:var(--muted); max-width:570px; margin-bottom:30px; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+    .button { display:inline-flex; align-items:center; justify-content:center; border-radius:4px; padding:14px 21px; background:var(--green); color:white; text-decoration:none; font-weight:700; font-size:.9rem; transition:.2s ease; }
+    .button:hover { background:var(--green-dark); transform:translateY(-1px); }
+    .text-link { color:var(--green); font-weight:700; text-decoration:none; font-size:.9rem; }
+    .hero-art { min-height:450px; position:relative; border-radius:48% 48% 8px 8px; background:var(--sage); overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .sun { position:absolute; width:230px; height:230px; border-radius:50%; background:#e9d7b9; top:42px; right:45px; }
+    .house { position:absolute; width:64%; height:43%; background:#fffefa; bottom:0; left:18%; border:2px solid #c5d2c5; }
+    .roof { position:absolute; width:72%; height:42%; left:14%; top:21%; background:var(--green); clip-path:polygon(50% 0,100% 100%,0 100%); }
+    .door { position:absolute; width:22%; height:48%; bottom:0; left:39%; background:#c7a989; border-radius:42% 42% 0 0; }
+    .window { position:absolute; width:18%; height:22%; top:24%; background:#dbe8e7; border:5px solid #c5d2c5; }
+    .window.one { left:10%; } .window.two { right:10%; }
+    .box-art { position:absolute; bottom:34px; right:9%; width:112px; height:86px; background:#c8a77d; border:2px solid #ad8c66; transform:rotate(-7deg); box-shadow:12px 12px 0 #b99770; }
+    .box-art:before { content:""; position:absolute; top:0; left:48%; height:100%; width:2px; background:#ad8c66; }
+    .art-note { position:absolute; left:28px; bottom:26px; background:var(--white); padding:12px 16px; border-radius:4px; box-shadow:0 8px 28px #20332f12; font-size:.78rem; color:var(--green); font-weight:700; }
+    section { padding:88px 0; }
+    .section-head { max-width:700px; margin-bottom:42px; }
+    h2 { font-family:var(--serif); font-size:clamp(2.2rem,4vw,3.5rem); line-height:1.08; font-weight:500; letter-spacing:-.04em; margin:12px 0 18px; }
+    .section-intro { color:var(--muted); font-size:1.05rem; max-width:680px; }
+    .problem { background:var(--white); }
+    .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+    .problem-list { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .problem-item { padding:18px; border:1px solid var(--line); border-radius:5px; background:#fff; font-size:.94rem; }
+    .problem-item b { display:block; color:var(--green); font-size:1.2rem; margin-bottom:7px; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:28px 18px; }
+    .step { border-top:2px solid var(--green); padding:18px 14px 0 0; }
+    .step-num { color:var(--green); font-weight:800; font-size:.76rem; letter-spacing:.1em; }
+    h3 { font-size:1.05rem; margin:12px 0 9px; }
+    .step p,.deliverable p { color:var(--muted); font-size:.9rem; margin:0; }
+    .included { background:#edf1e9; }
+    .deliverables { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:#d6dfd4; border:1px solid #d6dfd4; }
+    .deliverable { background:#edf1e9; padding:28px; min-height:190px; }
+    .deliverable .symbol { color:var(--green); font-size:1.35rem; }
+    .audience-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:80px; }
+    .audience-list { list-style:none; padding:0; margin:0; }
+    .audience-list li { border-bottom:1px solid var(--line); padding:15px 0; color:var(--muted); }
+    .audience-list li:before { content:"↗"; color:var(--green); margin-right:12px; font-weight:800; }
+    .closing { background:var(--green-dark); color:#fffefa; text-align:center; padding:86px 24px; }
+    .closing h2 { max-width:720px; margin:14px auto 18px; }
+    .closing p { max-width:620px; margin:0 auto 28px; color:#d7e2db; }
+    .closing .button { background:#f2e8d8; color:var(--green-dark); }
+    footer { padding:26px 0; color:var(--muted); font-size:.8rem; display:flex; justify-content:space-between; gap:20px; }
+    .note { font-size:.78rem; color:var(--muted); margin-top:15px; }
+    @media (max-width:850px) {
+      .hero { grid-template-columns:1fr; gap:38px; padding:48px 0 68px; }
+      .hero-art { min-height:360px; }
+      .problem-grid,.audience-grid { grid-template-columns:1fr; gap:34px; }
+      .steps { grid-template-columns:repeat(2,1fr); row-gap:30px; }
+      .deliverables { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 32px,1120px); }
+      .nav { padding:18px 0; }
+      .nav a { font-size:.78rem; }
+      .hero { padding-top:38px; }
+      .hero-art { min-height:300px; }
+      section { padding:65px 0; }
+      .problem-list,.steps,.deliverables { grid-template-columns:1fr; }
+      .deliverable { min-height:auto; }
+      footer { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Troque o endereço abaixo pelo link público do seu Google Forms. -->
+  <script>
+    const FORM_URL = "COLE_AQUI_O_LINK_DO_GOOGLE_FORMS";
+  </script>
+
+  <header class="wrap nav">
+    <div class="brand">se<span>muda</span></div>
+    <a href="#como-funciona">Conheça a consultoria ↘</a>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">Consultoria de planejamento de mudanças</div>
+        <h1>Sua mudança começa muito antes das caixas.</h1>
+        <p class="lead">Mudar de cidade envolve muito mais do que escolher um imóvel e contratar uma transportadora. Existem prazos, documentos, custos, fornecedores e inúmeras decisões que precisam acontecer na hora certa.</p>
+        <p class="lead"><strong>Nós ajudamos você a organizar tudo isso.</strong> Um planejamento estruturado para transformar um processo complexo em etapas claras e possíveis de acompanhar.</p>
+        <div class="actions">
+          <a class="button form-link" href="#interesse">Quero organizar minha mudança</a>
+          <a class="text-link" href="#como-funciona">Entenda como funciona</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Ilustração abstrata de uma casa e caixas de mudança">
+        <div class="sun"></div><div class="roof"></div>
+        <div class="house"><div class="window one"></div><div class="window two"></div><div class="door"></div></div>
+        <div class="box-art"></div>
+        <div class="art-note">Um passo de cada vez.</div>
+      </div>
+    </section>
+
+    <section class="problem">
+      <div class="wrap problem-grid">
+        <div>
+          <div class="eyebrow">O desafio</div>
+          <h2>Uma mudança envolve muito mais do que você imagina.</h2>
+          <p class="section-intro">Encontrar um imóvel, organizar documentos, comparar empresas de transporte, controlar gastos, planejar deslocamentos e cuidar de todos os detalhes da vida atual. No meio de tudo isso, é fácil esquecer alguma coisa.</p>
+          <p class="section-intro">A proposta é ajudar você a visualizar o processo completo, entender suas prioridades e organizar cada etapa antes que ela se torne um problema.</p>
+        </div>
+        <div class="problem-list">
+          <div class="problem-item"><b>01</b>Encontrar e preparar a nova moradia</div>
+          <div class="problem-item"><b>02</b>Planejar custos e controlar despesas</div>
+          <div class="problem-item"><b>03</b>Comparar e organizar fornecedores</div>
+          <div class="problem-item"><b>04</b>Conciliar prazos, documentos e tarefas</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">O processo</div>
+        <h2>Como funciona a consultoria?</h2>
+        <p class="section-intro">Um caminho organizado para entender sua necessidade, estruturar o planejamento, acompanhar a mudança e apoiar sua adaptação na nova cidade.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="step-num">ETAPA 01</div><h3>Entendemos sua mudança</h3><p>Conhecemos sua situação: origem e destino, prazo, orçamento, pessoas envolvidas e necessidades específicas.</p></article>
+        <article class="step"><div class="step-num">ETAPA 02</div><h3>Estruturamos seu planejamento</h3><p>Transformamos suas necessidades em um plano de ação com atividades, prioridades, prazos e responsabilidades.</p></article>
+        <article class="step"><div class="step-num">ETAPA 03</div><h3>Organizamos os recursos</h3><p>Ajudamos a estruturar o orçamento, pesquisar fornecedores, comparar alternativas e organizar decisões.</p></article>
+        <article class="step"><div class="step-num">ETAPA 04</div><h3>Acompanhamos a execução</h3><p>Você visualiza o que foi resolvido, o que está pendente e quais etapas precisam de atenção.</p></article>
+        <article class="step"><div class="step-num">ETAPA 05</div><h3>Planejamos sua chegada</h3><p>Organizamos as primeiras necessidades após a chegada, para que você saiba por onde começar na nova cidade.</p></article>
+        <article class="step"><div class="step-num">ETAPA 06</div><h3>Acompanhamos o pós-mudança</h3><p>Revisamos pendências, custos e necessidades que surgem depois da mudança, ajudando você a concluir essa transição.</p></article>
+      </div>
+    </section>
+
+    <section class="included">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">O que você recebe</div>
+          <h2>Um plano para acompanhar sua mudança do início à chegada.</h2>
+          <p class="section-intro">Ferramentas e orientação para que você tenha uma visão clara das etapas e consiga conduzir o processo com mais organização — inclusive depois de chegar ao destino.</p>
+        </div>
+        <div class="deliverables">
+          <article class="deliverable"><div class="symbol">◷</div><h3>Cronograma personalizado</h3><p>Atividades organizadas por etapas, prazos e prioridades.</p></article>
+          <article class="deliverable"><div class="symbol">☑</div><h3>Checklist de mudança</h3><p>Lista de tarefas adaptada à sua realidade: trabalho, moradia, logística e vida pessoal.</p></article>
+          <article class="deliverable"><div class="symbol">＋</div><h3>Planejamento financeiro</h3><p>Organização dos custos previstos, orçamento e acompanhamento das despesas.</p></article>
+          <article class="deliverable"><div class="symbol">⌂</div><h3>Organização de fornecedores</h3><p>Orientação para pesquisar, comparar e organizar prestadores de serviço.</p></article>
+          <article class="deliverable"><div class="symbol">↗</div><h3>Gestão de pendências</h3><p>Visão centralizada das atividades concluídas, pendentes e que precisam de atenção.</p></article>
+          <article class="deliverable"><div class="symbol">◎</div><h3>Planejamento de adaptação</h3><p>Organização das primeiras necessidades após a chegada à nova cidade.</p></article>
+          <article class="deliverable"><div class="symbol">✓</div><h3>Acompanhamento pós-mudança</h3><p>Revisão das pendências, dos gastos realizados e dos ajustes necessários para encerrar a mudança com mais tranquilidade.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="audience-grid">
+        <div>
+          <div class="eyebrow">Para quem é</div>
+          <h2>Para quem está prestes a começar uma nova etapa.</h2>
+          <p class="section-intro">Você não precisa ter tudo resolvido para começar. A consultoria existe justamente para ajudar a organizar o que ainda precisa ser feito.</p>
+        </div>
+        <ul class="audience-list">
+          <li>Pessoas que receberam uma proposta de emprego em outra cidade.</li>
+          <li>Profissionais que precisam se realocar por motivos pessoais ou profissionais.</li>
+          <li>Famílias que precisam coordenar uma mudança envolvendo várias pessoas.</li>
+          <li>Pessoas que precisam se mudar com animais de estimação.</li>
+          <li>Quem deseja organizar melhor uma mudança de residência.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing" id="interesse">
+      <div class="eyebrow" style="color:#d4dfd5">Vamos conversar?</div>
+      <h2>Do planejamento à adaptação: sua mudança pode ser mais organizada.</h2>
+      <p>Conte um pouco sobre seus planos. Queremos entender sua situação e descobrir como podemos ajudar em cada etapa — inclusive depois da chegada. Preencha nosso formulário de interesse; é rápido e não representa nenhum compromisso de contratação.</p>
+      <a class="button form-link" href="#">Quero planejar minha mudança</a>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="brand">se<span>muda</span></div>
+    <div>Consultoria de planejamento e organização de mudanças.</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".form-link").forEach(link => {
+      link.href = FORM_URL.startsWith("http") ? FORM_URL : "#interesse";
+      link.target = FORM_URL.startsWith("http") ? "_blank" : "_self";
+      link.rel = "noopener noreferrer";
+    });
+  </script>
+</body>
+</html>
